@@ -43,15 +43,15 @@
 
     /* Sidebar Controls */
     .controls {
-      width: 380px;
+      width: 390px;
       flex-shrink: 0;
-      background: rgba(24, 34, 19, 0.94);
+      background: rgba(24, 34, 19, 0.95);
       border: 1px solid #3c532d;
       border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       position: sticky;
       top: 20px;
       max-height: calc(100vh - 40px);
@@ -135,7 +135,7 @@
       color: #f4f7ef;
       padding: 8px 10px;
       font-family: var(--font-body);
-      font-size: 13.5px;
+      font-size: 13px;
       outline: none;
       cursor: pointer;
     }
@@ -160,19 +160,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 50px;
+      height: 52px;
       transition: transform 0.12s, border-color 0.15s, background 0.15s;
     }
 
     .sticker-btn:hover {
-      transform: scale(1.08);
+      transform: scale(1.06);
       border-color: #f7d560;
       background: #223019;
     }
 
     .sticker-btn img {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       object-fit: contain;
       pointer-events: none;
     }
@@ -191,12 +191,35 @@
       display: flex;
     }
 
+    .slider-box {
+      background: #12190e;
+      border: 1px solid #344827;
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     .slider-row {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 12px;
       color: #d8e4c8;
+    }
+
+    .slider-row span.lbl {
+      width: 112px;
+      flex-shrink: 0;
+    }
+
+    .slider-row span.val {
+      width: 42px;
+      text-align: right;
+      color: #f7d560;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .slider-row input[type="range"] {
@@ -363,7 +386,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 446px 36px 24px;
+      padding: 438px 36px 26px;
       pointer-events: none;
     }
 
@@ -415,11 +438,11 @@
       max-width: 688px;
       text-align: center;
       font-family: var(--font-body);
-      font-size: 17.2px;
+      font-size: 17px;
       font-weight: 700;
       color: #ffffff;
-      line-height: 1.7;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+      line-height: 1.68;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.78);
     }
 
     .body-block p + p {
@@ -467,7 +490,7 @@
       pointer-events: auto;
       user-select: none;
       touch-action: none;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
     }
 
     .placed-sticker:active {
@@ -528,7 +551,7 @@
   <!-- Editor Sidebar -->
   <aside class="controls">
     <h1>គំរូប័ណ្ណជូនពរពហុទម្រង់</h1>
-    <p class="subtitle">ជ្រើសរើសផ្ទៃខាងក្រោយ គំរូអក្សរសម្រាប់ថ្នាក់ដឹកនាំ ឬក្រុមហ៊ុន និងបន្ថែម Sticker 3D ឡូយៗ។</p>
+    <p class="subtitle">ជ្រើសរើសផ្ទៃខាងក្រោយ គំរូអក្សរ សារ៉េទំហំអក្សរ និងបន្ថែម Sticker ផ្លូវការ/ក្រាហ្វិកពិតៗ។</p>
 
     <div class="section-title">១. ជ្រើសរើសផ្ទៃខាងក្រោយ (Background & Frame)</div>
     <div class="theme-grid" id="themeGrid">
@@ -561,27 +584,64 @@
       </select>
     </div>
 
-    <div class="section-title">៣. Sticker 3D ឡូយៗ (ចុចដើម្បីដាក់ រួចអូសលើរូប)</div>
+    <div class="section-title">៣. សារ៉េទំហំអក្សរ និងទីតាំង (Text Size & Layout)</div>
+    <div class="slider-box">
+      <div class="slider-row">
+        <span class="lbl">ទំហំចំណងជើង</span>
+        <input type="range" id="titleSizeSlider" min="18" max="40" value="30" />
+        <span class="val" id="titleSizeVal">30px</span>
+      </div>
+      <div class="slider-row">
+        <span class="lbl">ទំហំអក្សរកថាខណ្ឌ</span>
+        <input type="range" id="bodySizeSlider" min="13" max="24" value="17" />
+        <span class="val" id="bodySizeVal">17px</span>
+      </div>
+      <div class="slider-row">
+        <span class="lbl">គម្លាតបន្ទាត់</span>
+        <input type="range" id="lineHeightSlider" min="1.3" max="2.1" step="0.05" value="1.68" />
+        <span class="val" id="lineHeightVal">1.68</span>
+      </div>
+      <div class="slider-row">
+        <span class="lbl">ទំហំអក្សរខាងក្រោម</span>
+        <input type="range" id="footerSizeSlider" min="15" max="28" value="20" />
+        <span class="val" id="footerSizeVal">20px</span>
+      </div>
+      <div class="slider-row">
+        <span class="lbl">ទីតាំងអក្សរឡើង/ចុះ</span>
+        <input type="range" id="textOffsetSlider" min="-40" max="60" value="0" />
+        <span class="val" id="textOffsetVal">0px</span>
+      </div>
+      <div class="slider-row">
+        <span class="lbl">ទំហំក្បាច់បន្ទាត់</span>
+        <input type="range" id="dividerSizeSlider" min="120" max="320" value="218" />
+        <span class="val" id="dividerSizeVal">218px</span>
+      </div>
+    </div>
+
+    <div class="section-title">៤. Sticker ក្រាហ្វិកពិតៗ (ចុចដាក់ រួចអូសលើរូប)</div>
     <div class="sticker-palette" id="stickerPalette"></div>
 
     <div class="btn-row">
-      <button type="button" class="btn-secondary" id="autoDecorBtn">✨ រៀបចំ Sticker ស្វ័យប្រវត្តិ</button>
-      <button type="button" class="btn-danger" id="clearStickersBtn">🗑 លុប Sticker ទាំងអស់</button>
+      <label class="file-label btn-secondary" for="customStickerInput">+ បញ្ចូល Sticker ផ្ទាល់</label>
+      <input type="file" id="customStickerInput" accept="image/*" />
+      <button type="button" class="btn-danger" id="clearStickersBtn">🗑 លុបទាំងអស់</button>
     </div>
 
     <div class="sticker-inspector" id="stickerInspector">
       <div class="slider-row">
-        <span>ទំហំ</span>
-        <input type="range" id="stickerSize" min="32" max="180" value="72" />
+        <span class="lbl">ទំហំ Sticker</span>
+        <input type="range" id="stickerSize" min="28" max="220" value="84" />
+        <span class="val" id="stickerSizeVal">84px</span>
       </div>
       <div class="slider-row">
-        <span>បង្វិល</span>
+        <span class="lbl">បង្វិល Sticker</span>
         <input type="range" id="stickerRotate" min="-180" max="180" value="0" />
+        <span class="val" id="stickerRotateVal">0°</span>
       </div>
       <button type="button" class="btn-danger" id="deleteStickerBtn">លុប Sticker នេះ</button>
     </div>
 
-    <div class="section-title">៤. រូបភាព និងអក្សរ</div>
+    <div class="section-title">៥. រូបភាព និងខ្លឹមសារអក្សរ</div>
     <div class="btn-row">
       <label class="file-label btn-secondary" for="photoInput">📷 ប្តូររូបភាព</label>
       <input type="file" id="photoInput" accept="image/*" />
@@ -605,7 +665,7 @@
 
     <div class="field">
       <label for="inPara1">កថាខណ្ឌទី១ (មុនឈ្មោះ)</label>
-      <textarea id="inPara1">ក្នុងឱកាសដ៏វិសេសវិសាលប្រពៃថ្លៃថ្លានេះ ខ្ញុំបាទសូមគោរពជូនពរបវរមហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យកែវទាំងបី ព្រមទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក ទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយថែរក្សា ប្រោះព្រំ សព្ទសាធុការពរជ័យ គ្រប់យ៉ាងជូនចំពោះ</textarea>
+      <textarea id="inPara1">ក្នុងឱកាសដ៏វិសេសវិសាលប្រពៃថ្លៃថ្លានេះ ខ្ញុំបាទសូមគោរពជូនពរបវរមហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យកែវទាំងបី ព្រមទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយថែរក្សា ប្រោះព្រំ សព្ទសាធុការពរជ័យ គ្រប់យ៉ាងជូនចំពោះ</textarea>
     </div>
 
     <div class="field">
@@ -639,15 +699,15 @@
         <div class="gold-text title-top" id="outTopTitle" contenteditable="true">គោរពជូនពរ</div>
         <div class="gold-text title-name" id="outName" contenteditable="true">វរសេនីយ៍ឯក សាយ សារិនម៉ីហ្ស៊ី</div>
 
-        <img class="divider-img" src="divider.png" alt="Khmer Gold Divider" />
+        <img class="divider-img" id="dividerImg" src="divider.png" alt="Khmer Gold Divider" />
 
         <div class="gold-text title-occasion" id="outOccasion" contenteditable="true">
           ក្នុងឱកាសនៃពិធីចូលឆ្នាំថ្មី ឆ្នាំសកល ២០២៧
         </div>
 
-        <div class="body-block">
+        <div class="body-block" id="bodyBlock">
           <p>
-            <span id="outPara1" contenteditable="true">ក្នុងឱកាសដ៏វិសេសវិសាលប្រពៃថ្លៃថ្លានេះ ខ្ញុំបាទសូមគោរពជូនពរបវរមហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យកែវទាំងបី ព្រមទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក ទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយថែរក្សា ប្រោះព្រំ សព្ទសាធុការពរជ័យ គ្រប់យ៉ាងជូនចំពោះ</span>
+            <span id="outPara1" contenteditable="true">ក្នុងឱកាសដ៏វិសេសវិសាលប្រពៃថ្លៃថ្លានេះ ខ្ញុំបាទសូមគោរពជូនពរបវរមហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យកែវទាំងបី ព្រមទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយថែរក្សា ប្រោះព្រំ សព្ទសាធុការពរជ័យ គ្រប់យ៉ាងជូនចំពោះ</span>
             <span class="inline-gold" id="outInlineName" contenteditable="true">វរសេនីយ៍ឯក សាយ សារិនម៉ីហ្ស៊ី</span>
           </p>
           <p id="outPara2" contenteditable="true">
@@ -661,7 +721,7 @@
         </div>
       </div>
 
-      <!-- Draggable 3D Stickers Layer -->
+      <!-- Draggable Stickers Layer -->
       <div class="stickers-layer" id="stickersLayer"></div>
     </div>
   </main>
@@ -672,51 +732,115 @@
       green: {
         bg: "template-bg.jpg",
         box: { left: "32.65%", top: "5.65%", width: "35.53%", height: "33.75%" },
-        padTop: "446px"
+        basePadTop: 438
       },
       red: {
         bg: "template-red.jpg",
         box: { left: "34.80%", top: "14.15%", width: "30.40%", height: "31.65%" },
-        padTop: "492px"
+        basePadTop: 472
       },
       blue: {
         bg: "template-blue.jpg",
         box: { left: "36.55%", top: "13.85%", width: "27.05%", height: "27.55%" },
-        padTop: "458px"
+        basePadTop: 448
       },
       gold: {
         bg: "template-gold.jpg",
         box: { left: "34.80%", top: "13.75%", width: "30.40%", height: "31.90%" },
-        padTop: "494px"
+        basePadTop: 474
       }
     };
 
+    let currentTheme = themes.green;
     const templateBgImg = document.getElementById("templateBgImg");
     const portraitBox = document.getElementById("portraitBox");
     const posterContent = document.getElementById("posterContent");
+    const textOffsetSlider = document.getElementById("textOffsetSlider");
+    const textOffsetVal = document.getElementById("textOffsetVal");
+
+    function updatePosterPadding() {
+      const offset = parseInt(textOffsetSlider.value, 10) || 0;
+      posterContent.style.paddingTop = (currentTheme.basePadTop + offset) + "px";
+      textOffsetVal.textContent = offset + "px";
+    }
 
     document.querySelectorAll(".theme-card").forEach((card) => {
       card.addEventListener("click", () => {
         document.querySelectorAll(".theme-card").forEach((c) => c.classList.remove("active"));
         card.classList.add("active");
-        const t = themes[card.dataset.theme];
-        templateBgImg.src = t.bg;
-        portraitBox.style.left = t.box.left;
-        portraitBox.style.top = t.box.top;
-        portraitBox.style.width = t.box.width;
-        portraitBox.style.height = t.box.height;
-        posterContent.style.paddingTop = t.padTop;
+        currentTheme = themes[card.dataset.theme];
+        templateBgImg.src = currentTheme.bg;
+        portraitBox.style.left = currentTheme.box.left;
+        portraitBox.style.top = currentTheme.box.top;
+        portraitBox.style.width = currentTheme.box.width;
+        portraitBox.style.height = currentTheme.box.height;
+        updatePosterPadding();
       });
     });
 
-    // 2. Text Presets for Leaders, Companies, Teachers, Team
+    // 2. Text Size & Layout Sliders
+    const titleSizeSlider = document.getElementById("titleSizeSlider");
+    const titleSizeVal = document.getElementById("titleSizeVal");
+    const bodySizeSlider = document.getElementById("bodySizeSlider");
+    const bodySizeVal = document.getElementById("bodySizeVal");
+    const lineHeightSlider = document.getElementById("lineHeightSlider");
+    const lineHeightVal = document.getElementById("lineHeightVal");
+    const footerSizeSlider = document.getElementById("footerSizeSlider");
+    const footerSizeVal = document.getElementById("footerSizeVal");
+    const dividerSizeSlider = document.getElementById("dividerSizeSlider");
+    const dividerSizeVal = document.getElementById("dividerSizeVal");
+
+    const outTopTitle = document.getElementById("outTopTitle");
+    const outName = document.getElementById("outName");
+    const outOccasion = document.getElementById("outOccasion");
+    const bodyBlock = document.getElementById("bodyBlock");
+    const outFooterTitle = document.getElementById("outFooterTitle");
+    const outSender = document.getElementById("outSender");
+    const dividerImg = document.getElementById("dividerImg");
+
+    titleSizeSlider.addEventListener("input", () => {
+      const v = parseInt(titleSizeSlider.value, 10);
+      titleSizeVal.textContent = v + "px";
+      outName.style.fontSize = v + "px";
+      outTopTitle.style.fontSize = Math.round(v * 0.83) + "px";
+      outOccasion.style.fontSize = Math.round(v * 0.82) + "px";
+    });
+
+    bodySizeSlider.addEventListener("input", () => {
+      const v = bodySizeSlider.value;
+      bodySizeVal.textContent = v + "px";
+      bodyBlock.style.fontSize = v + "px";
+    });
+
+    lineHeightSlider.addEventListener("input", () => {
+      const v = lineHeightSlider.value;
+      lineHeightVal.textContent = v;
+      bodyBlock.style.lineHeight = v;
+    });
+
+    footerSizeSlider.addEventListener("input", () => {
+      const v = parseInt(footerSizeSlider.value, 10);
+      footerSizeVal.textContent = v + "px";
+      outSender.style.fontSize = v + "px";
+      outFooterTitle.style.fontSize = (v + 2) + "px";
+    });
+
+    textOffsetSlider.addEventListener("input", updatePosterPadding);
+
+    dividerSizeSlider.addEventListener("input", () => {
+      const v = dividerSizeSlider.value;
+      dividerSizeVal.textContent = v + "px";
+      dividerImg.style.width = v + "px";
+    });
+
+    // 3. Text Presets
     const presets = {
       original: {
         topTitle: "គោរពជូនពរ",
         name: "វរសេនីយ៍ឯក សាយ សារិនម៉ីហ្ស៊ី",
         occasion: "ក្នុងឱកាសនៃពិធីចូលឆ្នាំថ្មី ឆ្នាំសកល ២០២៧",
         para1:
-          "ក្នុងឱកាសដ៏វិសេសវិសាលប្រពៃថ្លៃថ្លានេះ ខ្ញុំបាទសូមគោរពជូនពរបវរមហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យកែវទាំងបី ព្រមទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក ទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយថែរក្សា ប្រោះព្រំ សព្ទសាធុការពរជ័យ គ្រប់យ៉ាងជូនចំពោះ",
+          "ក្នុងឱកាសដ៏វិសេសវិសាលប្រពៃថ្លៃថ្លានេះ ខ្ញុំបាទសូមគោរពជូនពរបវរមហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យកែវទាំងបី ព្រមទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយថែរក្សា ប្រោះព្រំ សព្ទសាធុការពរជ័យ គ្រប់យ៉ាងជូនចំពោះ",
         para2:
           "ព្រមទាំងក្រុមគ្រួសារជាទីស្រឡាញ់ សូមប្រកបដោយសុខភាពល្អបរិបូរ បញ្ញាញាណភ្លឺថ្លា ជួបតែសេចក្តីសុខចម្រើនគ្រប់ប្រការ និងសូមប្រកបតែពុទ្ធពរបវរមហាប្រសើរទាំងបួនប្រការ គឺ អាយុ វណ្ណៈ សុខៈ ពលៈ ជានិច្ចនិរន្តរ៍ កុំបីឃ្លៀងឃ្លាតឡើយ។",
         footerTitle: "គោរពជូនពរពី",
@@ -769,20 +893,15 @@
     };
 
     const inTopTitle = document.getElementById("inTopTitle");
-    const outTopTitle = document.getElementById("outTopTitle");
     const inName = document.getElementById("inName");
-    const outName = document.getElementById("outName");
     const outInlineName = document.getElementById("outInlineName");
     const inOccasion = document.getElementById("inOccasion");
-    const outOccasion = document.getElementById("outOccasion");
     const inPara1 = document.getElementById("inPara1");
     const outPara1 = document.getElementById("outPara1");
     const inPara2 = document.getElementById("inPara2");
     const outPara2 = document.getElementById("outPara2");
     const inFooterTitle = document.getElementById("inFooterTitle");
-    const outFooterTitle = document.getElementById("outFooterTitle");
     const inSender = document.getElementById("inSender");
-    const outSender = document.getElementById("outSender");
 
     function applyTextData(d) {
       inTopTitle.value = outTopTitle.textContent = d.topTitle;
@@ -820,30 +939,30 @@
       outInlineName.textContent = outName.textContent;
     });
 
-    // 3. Verified 3D Stickers from Microsoft FluentUI Emoji CDN (CORS-safe)
+    // 4. Authentic Graphic & Wikimedia Stickers (NO plastic emojis)
+    const goldSealSvg = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><radialGradient id="g1" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#fff8cc"/><stop offset="45%" stop-color="#e8b838"/><stop offset="100%" stop-color="#8c5c06"/></radialGradient></defs><polygon points="60,4 71,19 89,11 91,30 110,33 102,50 117,62 102,74 110,91 91,94 89,113 71,105 60,120 49,105 31,113 29,94 10,91 18,74 3,62 18,50 10,33 29,30 31,11 49,19" fill="url(#g1)" stroke="#5c3a02" stroke-width="2"/><circle cx="60" cy="62" r="34" fill="#6b4403" stroke="#fff2a8" stroke-width="2.5"/><text x="60" y="68" text-anchor="middle" fill="#fff6bd" font-family="serif" font-weight="bold" font-size="22">2027</text></svg>`);
+
+    const goldRibbonSvg = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 64"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9c6a0c"/><stop offset="50%" stop-color="#ffe98a"/><stop offset="100%" stop-color="#9c6a0c"/></linearGradient></defs><path d="M8,16 L32,16 L24,32 L32,48 L8,48 L18,32 Z" fill="#7a4e05"/><path d="M172,16 L148,16 L156,32 L148,48 L172,48 L162,32 Z" fill="#7a4e05"/><path d="M24,10 L156,10 L156,42 L24,42 Z" fill="url(#rb)" stroke="#5c3a02" stroke-width="2"/><text x="90" y="31" text-anchor="middle" fill="#4a2c00" font-family="serif" font-weight="bold" font-size="14">HAPPY NEW YEAR</text></svg>`);
+
     const stickers = [
-      { name: "Crown", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Crown/3D/crown_3d.png" },
-      { name: "Trophy", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Trophy/3D/trophy_3d.png" },
-      { name: "Gold Medal", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/1st%20place%20medal/3D/1st_place_medal_3d.png" },
-      { name: "Honor Medal", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Military%20medal/3D/military_medal_3d.png" },
-      { name: "Star", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Glowing%20star/3D/glowing_star_3d.png" },
-      { name: "Sparkles", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Sparkles/3D/sparkles_3d.png" },
-      { name: "Fireworks", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Fireworks/3D/fireworks_3d.png" },
-      { name: "Party", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Party%20popper/3D/party_popper_3d.png" },
-      { name: "Bouquet", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Bouquet/3D/bouquet_3d.png" },
-      { name: "Rose", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Rose/3D/rose_3d.png" },
-      { name: "Lotus", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Lotus/3D/lotus_3d.png" },
-      { name: "Ribbon", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Ribbon/3D/ribbon_3d.png" },
-      { name: "Gift", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Wrapped%20gift/3D/wrapped_gift_3d.png" },
-      { name: "Handshake", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Handshake/3D/handshake_3d.png" },
-      { name: "Cheers", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Clinking%20glasses/3D/clinking_glasses_3d.png" }
+      { name: "ព្រះរាជសង្ហារកម្ពុជា", url: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Royal_arms_of_Cambodia.svg" },
+      { name: "ទង់ជាតិកម្ពុជា", url: "https://upload.wikimedia.org/wikipedia/commons/8/83/Flag_of_Cambodia.svg" },
+      { name: "ប្រាសាទអង្គរវត្ត", url: "https://upload.wikimedia.org/wikipedia/commons/0/06/Angkor_Wat_in_Flag_of_Cambodia.svg" },
+      { name: "កម្រងជ័យមាស", url: "https://upload.wikimedia.org/wikipedia/commons/6/67/Golden_Laurel_Wreath.png" },
+      { name: "ផ្កាឈូក", url: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Lotus.svg" },
+      { name: "ក្បាច់ជ្រុងមាសខ្មែរ", url: "corner-kbach.png" },
+      { name: "ក្បាច់បន្ទាត់មាស", url: "divider.png" },
+      { name: "ត្រាមាស 2027", url: goldSealSvg },
+      { name: "បូមាស Happy New Year", url: goldRibbonSvg }
     ];
 
     const palette = document.getElementById("stickerPalette");
     const stickersLayer = document.getElementById("stickersLayer");
     const inspector = document.getElementById("stickerInspector");
     const sizeSlider = document.getElementById("stickerSize");
+    const sizeVal = document.getElementById("stickerSizeVal");
     const rotateSlider = document.getElementById("stickerRotate");
+    const rotateVal = document.getElementById("stickerRotateVal");
     let selectedSticker = null;
 
     function selectSticker(el) {
@@ -851,15 +970,19 @@
       selectedSticker = el;
       if (el) {
         el.classList.add("selected");
-        sizeSlider.value = parseInt(el.style.width, 10) || 72;
-        rotateSlider.value = parseInt(el.dataset.rot || "0", 10);
+        const w = parseInt(el.style.width, 10) || 84;
+        const r = parseInt(el.dataset.rot || "0", 10);
+        sizeSlider.value = w;
+        sizeVal.textContent = w + "px";
+        rotateSlider.value = r;
+        rotateVal.textContent = r + "°";
         inspector.classList.add("visible");
       } else {
         inspector.classList.remove("visible");
       }
     }
 
-    function addSticker(url, x = 340, y = 340, size = 76, rot = 0) {
+    function addSticker(url, x = 340, y = 340, size = 84, rot = 0) {
       const wrap = document.createElement("div");
       wrap.className = "placed-sticker";
       wrap.style.left = x + "px";
@@ -870,7 +993,7 @@
       wrap.style.transform = `rotate(${rot}deg)`;
 
       const img = document.createElement("img");
-      img.crossOrigin = "anonymous";
+      if (url.startsWith("http")) img.crossOrigin = "anonymous";
       img.src = url;
       wrap.appendChild(img);
 
@@ -912,20 +1035,31 @@
       img.src = s.url;
       img.alt = s.name;
       btn.appendChild(img);
-      btn.addEventListener("click", () => addSticker(s.url, 345, 360, 76, 0));
+      btn.addEventListener("click", () => addSticker(s.url, 340, 350, 88, 0));
       palette.appendChild(btn);
+    });
+
+    document.getElementById("customStickerInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => addSticker(ev.target.result, 330, 340, 96, 0);
+      reader.readAsDataURL(file);
+      e.target.value = "";
     });
 
     sizeSlider.addEventListener("input", () => {
       if (!selectedSticker) return;
       selectedSticker.style.width = sizeSlider.value + "px";
       selectedSticker.style.height = sizeSlider.value + "px";
+      sizeVal.textContent = sizeSlider.value + "px";
     });
 
     rotateSlider.addEventListener("input", () => {
       if (!selectedSticker) return;
       selectedSticker.dataset.rot = rotateSlider.value;
       selectedSticker.style.transform = `rotate(${rotateSlider.value}deg)`;
+      rotateVal.textContent = rotateSlider.value + "°";
     });
 
     document.getElementById("deleteStickerBtn").addEventListener("click", () => {
@@ -939,20 +1073,9 @@
       selectSticker(null);
     });
 
-    document.getElementById("autoDecorBtn").addEventListener("click", () => {
-      stickersLayer.innerHTML = "";
-      addSticker(stickers[5].url, 155, 65, 64, -12); // Sparkles top-left of frame
-      addSticker(stickers[5].url, 550, 65, 64, 15);  // Sparkles top-right of frame
-      addSticker(stickers[10].url, 60, 860, 78, -8); // Lotus bottom-left
-      addSticker(stickers[10].url, 628, 860, 78, 8); // Lotus bottom-right
-      addSticker(stickers[8].url, 155, 355, 72, -14);// Bouquet left
-      addSticker(stickers[8].url, 540, 355, 72, 14); // Bouquet right
-      selectSticker(null);
-    });
-
     document.getElementById("poster").addEventListener("pointerdown", () => selectSticker(null));
 
-    // 4. Portrait Upload
+    // 5. Portrait Upload
     const photoInput = document.getElementById("photoInput");
     const portraitImg = document.getElementById("portraitImg");
     photoInput.addEventListener("change", (e) => {
@@ -967,7 +1090,7 @@
       photoInput.value = "";
     });
 
-    // 5. Export High-Res PNG
+    // 6. Export High-Res PNG
     document.getElementById("downloadBtn").addEventListener("click", async () => {
       selectSticker(null);
       if (typeof html2canvas === "undefined") {
