@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>គំរូប័ណ្ណជូនពរឆ្នាំថ្មី — Khmer Greeting Poster Template</title>
+  <title>គំរូប័ណ្ណជូនពរថ្នាក់ដឹកនាំ និងក្រុមហ៊ុន — Khmer Greeting Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -26,8 +26,11 @@
     }
 
     body {
-      font-family: "Battambang", system-ui, -apple-system, sans-serif;
-      background: #141a10;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(circle at 18% 15%, rgba(230, 184, 58, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 85%, rgba(74, 130, 26, 0.22), transparent 45%),
+        linear-gradient(160deg, #0d140a 0%, #152110 55%, #0c1209 100%);
       color: #eef2e6;
       min-height: 100vh;
       display: flex;
@@ -40,26 +43,27 @@
 
     /* Sidebar Controls */
     .controls {
-      width: 340px;
+      width: 380px;
       flex-shrink: 0;
-      background: #1d2617;
-      border: 1px solid #354728;
-      border-radius: 14px;
+      background: rgba(24, 34, 19, 0.94);
+      border: 1px solid #3c532d;
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       position: sticky;
       top: 20px;
       max-height: calc(100vh - 40px);
       overflow-y: auto;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
     }
 
     .controls h1 {
       font-family: var(--font-moul);
       font-size: 16px;
-      color: #f6d365;
+      color: #f7d560;
       font-weight: 400;
       line-height: 1.6;
     }
@@ -68,17 +72,146 @@
       font-size: 12.5px;
       color: #b7c6a5;
       line-height: 1.5;
-      margin-top: -6px;
+      margin-top: -8px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f7d560;
+      border-bottom: 1px solid #324626;
+      padding-bottom: 4px;
+      margin-top: 2px;
+    }
+
+    /* Theme / Background Selector Grid */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .theme-card {
+      background: #11180d;
+      border: 2px solid #344827;
+      border-radius: 10px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e5efd8;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    .theme-card:hover {
+      border-color: #9dc25b;
+    }
+
+    .theme-card.active {
+      border-color: #f7d560;
+      background: #233019;
+      box-shadow: 0 0 12px rgba(247, 213, 96, 0.25);
+    }
+
+    .theme-card img {
+      width: 34px;
+      height: 45px;
+      object-fit: cover;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Presets */
+    select {
+      width: 100%;
+      background: #12180e;
+      border: 1px solid #3a4f2b;
+      border-radius: 8px;
+      color: #f4f7ef;
+      padding: 8px 10px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: #f7d560;
+    }
+
+    /* Sticker Palette */
+    .sticker-palette {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .sticker-btn {
+      background: #11180d;
+      border: 1px solid #344827;
+      border-radius: 9px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 50px;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+
+    .sticker-btn:hover {
+      transform: scale(1.08);
+      border-color: #f7d560;
+      background: #223019;
+    }
+
+    .sticker-btn img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .sticker-inspector {
+      background: #12190e;
+      border: 1px solid #394e2b;
+      border-radius: 10px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sticker-inspector.visible {
+      display: flex;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #d8e4c8;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      accent-color: #f7d560;
     }
 
     .field {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field label {
-      font-size: 12.5px;
+      font-size: 12px;
       color: #d8e4c8;
       font-weight: 700;
     }
@@ -90,9 +223,9 @@
       border: 1px solid #3a4f2b;
       border-radius: 8px;
       color: #f4f7ef;
-      padding: 8px 10px;
+      padding: 7px 10px;
       font-family: var(--font-body);
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.5;
       outline: none;
       transition: border-color 0.15s;
@@ -105,7 +238,7 @@
 
     .field textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 68px;
     }
 
     .btn-row {
@@ -119,9 +252,9 @@
       cursor: pointer;
       border: none;
       border-radius: 9px;
-      padding: 9px 13px;
+      padding: 8px 12px;
       font-family: var(--font-body);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -151,8 +284,16 @@
       flex: 1;
     }
 
+    .btn-danger {
+      background: #5c1f1f;
+      color: #ffdada;
+      border: 1px solid #8a3434;
+      flex: 1;
+    }
+
     .btn-primary:hover,
-    .btn-secondary:hover {
+    .btn-secondary:hover,
+    .btn-danger:hover {
       filter: brightness(1.08);
     }
 
@@ -170,7 +311,7 @@
     }
 
     /* ============================================================
-       POSTER CANVAS — Exact 767 x 1024 with realistic template-bg.jpg
+       POSTER CANVAS — Exact 767 x 1024
     ============================================================ */
     .poster {
       position: relative;
@@ -179,7 +320,7 @@
       flex-shrink: 0;
       overflow: hidden;
       background: #294905;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
       user-select: text;
     }
 
@@ -193,7 +334,6 @@
       z-index: 1;
     }
 
-    /* Portrait positioned precisely inside the realistic 3D gold frame of template-bg.jpg */
     .portrait-box {
       position: absolute;
       left: 32.65%;
@@ -204,6 +344,7 @@
       z-index: 2;
       box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
       background: #e6dfd1;
+      transition: all 0.2s ease;
     }
 
     .portrait-box img {
@@ -214,7 +355,6 @@
       display: block;
     }
 
-    /* Text Overlay Flow */
     .poster-content {
       position: relative;
       z-index: 3;
@@ -224,9 +364,13 @@
       flex-direction: column;
       align-items: center;
       padding: 446px 36px 24px;
+      pointer-events: none;
     }
 
-    /* Gold Embossed Text */
+    .poster-content [contenteditable="true"] {
+      pointer-events: auto;
+    }
+
     .gold-text {
       font-family: var(--font-moul);
       font-weight: 400;
@@ -248,7 +392,7 @@
     }
 
     .title-name {
-      font-size: 31px;
+      font-size: 30px;
       letter-spacing: 0.5px;
       margin-bottom: 2px;
     }
@@ -261,25 +405,24 @@
     }
 
     .title-occasion {
-      font-size: 25.5px;
-      margin-bottom: 14px;
+      font-size: 24.5px;
+      margin-bottom: 12px;
     }
 
-    /* Body Paragraphs */
     .body-block {
       width: 100%;
       max-width: 688px;
       text-align: center;
       font-family: var(--font-body);
-      font-size: 17.5px;
+      font-size: 17.2px;
       font-weight: 700;
       color: #ffffff;
-      line-height: 1.72;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+      line-height: 1.7;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
     }
 
     .body-block p + p {
-      margin-top: 10px;
+      margin-top: 9px;
     }
 
     .inline-gold {
@@ -287,7 +430,6 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
     }
 
-    /* Footer */
     .footer-block {
       margin-top: auto;
       padding-bottom: 8px;
@@ -310,13 +452,48 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
     }
 
+    /* Placed Draggable Stickers Layer */
+    .stickers-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .placed-sticker {
+      position: absolute;
+      cursor: grab;
+      pointer-events: auto;
+      user-select: none;
+      touch-action: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .placed-sticker:active {
+      cursor: grabbing;
+    }
+
+    .placed-sticker.selected {
+      outline: 2px dashed #ffd859;
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    .placed-sticker img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
     [contenteditable="true"]:focus {
       outline: 2px dashed rgba(255, 224, 102, 0.85);
       outline-offset: 3px;
       border-radius: 4px;
     }
 
-    @media (max-width: 1180px) {
+    @media (max-width: 1220px) {
       body {
         flex-direction: column;
         align-items: center;
@@ -340,15 +517,70 @@
       .poster {
         box-shadow: none;
       }
+      .placed-sticker.selected {
+        outline: none;
+      }
     }
   </style>
 </head>
 <body>
   <!-- Editor Sidebar -->
   <aside class="controls">
-    <h1>គំរូប័ណ្ណជូនពរឆ្នាំថ្មី</h1>
-    <p class="subtitle">ស៊ុមមាស និងផ្ទៃខាងក្រោយបែបពិតៗ ១០០% — កែរូបភាព និងអក្សរ រួចទាញយកជា PNG។</p>
+    <h1>គំរូប័ណ្ណជូនពរពហុទម្រង់</h1>
+    <p class="subtitle">ជ្រើសរើសផ្ទៃខាងក្រោយ គំរូអក្សរសម្រាប់ថ្នាក់ដឹកនាំ ឬក្រុមហ៊ុន និងបន្ថែម Sticker 3D ឡូយៗ។</p>
 
+    <div class="section-title">១. ជ្រើសរើសផ្ទៃខាងក្រោយ (Background & Frame)</div>
+    <div class="theme-grid" id="themeGrid">
+      <button type="button" class="theme-card active" data-theme="green">
+        <img src="template-bg.jpg" alt="Green" />
+        <span>បៃតងក្បាច់ខ្មែរ<br /><small>មន្ត្រី / ឆ្នាំថ្មី</small></span>
+      </button>
+      <button type="button" class="theme-card" data-theme="red">
+        <img src="template-red.jpg" alt="Red" />
+        <span>ក្រហមរាជវាំង<br /><small>ថ្នាក់ដឹកនាំ</small></span>
+      </button>
+      <button type="button" class="theme-card" data-theme="blue">
+        <img src="template-blue.jpg" alt="Blue" />
+        <span>ខៀវក្រុមហ៊ុន<br /><small>អាជីវកម្ម / CEO</small></span>
+      </button>
+      <button type="button" class="theme-card" data-theme="gold">
+        <img src="template-gold.jpg" alt="Gold" />
+        <span>មាសផ្កាឈូក<br /><small>ប្រពៃណី / អង្គរ</small></span>
+      </button>
+    </div>
+
+    <div class="section-title">២. គំរូអក្សរជូនពរ (Text Presets)</div>
+    <div class="field">
+      <select id="presetSelect">
+        <option value="original">គំរូដើម — វរសេនីយ៍ឯក សាយ សារិនម៉ីហ្ស៊ី</option>
+        <option value="leader">ថ្នាក់ដឹកនាំ / ឯកឧត្តម / លោកជំទាវ</option>
+        <option value="corporate">ក្រុមហ៊ុន / អគ្គនាយក / ដៃគូអាជីវកម្ម</option>
+        <option value="teacher">លោកគ្រូ អ្នកគ្រូ / សាស្ត្រាចារ្យ</option>
+        <option value="team">ក្រុមការងារ / មិត្តភក្តិ / គ្រួសារ</option>
+      </select>
+    </div>
+
+    <div class="section-title">៣. Sticker 3D ឡូយៗ (ចុចដើម្បីដាក់ រួចអូសលើរូប)</div>
+    <div class="sticker-palette" id="stickerPalette"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="autoDecorBtn">✨ រៀបចំ Sticker ស្វ័យប្រវត្តិ</button>
+      <button type="button" class="btn-danger" id="clearStickersBtn">🗑 លុប Sticker ទាំងអស់</button>
+    </div>
+
+    <div class="sticker-inspector" id="stickerInspector">
+      <div class="slider-row">
+        <span>ទំហំ</span>
+        <input type="range" id="stickerSize" min="32" max="180" value="72" />
+      </div>
+      <div class="slider-row">
+        <span>បង្វិល</span>
+        <input type="range" id="stickerRotate" min="-180" max="180" value="0" />
+      </div>
+      <button type="button" class="btn-danger" id="deleteStickerBtn">លុប Sticker នេះ</button>
+    </div>
+
+    <div class="section-title">៤. រូបភាព និងអក្សរ</div>
     <div class="btn-row">
       <label class="file-label btn-secondary" for="photoInput">📷 ប្តូររូបភាព</label>
       <input type="file" id="photoInput" accept="image/*" />
@@ -391,26 +623,21 @@
     </div>
 
     <button type="button" class="btn-primary" id="downloadBtn">⬇ ទាញយករូបភាព PNG (High-Res)</button>
-    <button type="button" class="btn-secondary" id="resetAllBtn" style="width: 100%;">↺ កំណត់ឡើងវិញដូចដើម ១០០%</button>
   </aside>
 
   <!-- Poster Stage -->
   <main class="stage">
     <div class="poster" id="poster">
-      <!-- Realistic 3D Gold Frame + Khmer Kbach Background + Corners + Skyline -->
-      <img class="template-bg" src="template-bg.jpg" alt="Realistic Khmer Gold Frame Background" />
+      <img class="template-bg" id="templateBgImg" src="template-bg.jpg" alt="Template Background" />
 
-      <!-- Portrait inside the realistic gold frame -->
-      <div class="portrait-box">
+      <div class="portrait-box" id="portraitBox">
         <img id="portraitImg" src="portrait.jpg" alt="Portrait" />
       </div>
 
-      <!-- Editable Text Overlay -->
-      <div class="poster-content">
+      <div class="poster-content" id="posterContent">
         <div class="gold-text title-top" id="outTopTitle" contenteditable="true">គោរពជូនពរ</div>
         <div class="gold-text title-name" id="outName" contenteditable="true">វរសេនីយ៍ឯក សាយ សារិនម៉ីហ្ស៊ី</div>
 
-        <!-- Gold Flourish Divider -->
         <svg class="divider-svg" viewBox="0 0 260 28" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="divGold" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -447,46 +674,156 @@
           <div class="footer-sender" id="outSender" contenteditable="true">សិស្សថ្នាក់ «គ»</div>
         </div>
       </div>
+
+      <!-- Draggable 3D Stickers Layer -->
+      <div class="stickers-layer" id="stickersLayer"></div>
     </div>
   </main>
 
   <script>
-    const defaults = {
-      topTitle: "គោរពជូនពរ",
-      name: "វរសេនីយ៍ឯក សាយ សារិនម៉ីហ្ស៊ី",
-      occasion: "ក្នុងឱកាសនៃពិធីចូលឆ្នាំថ្មី ឆ្នាំសកល ២០២៧",
-      para1:
-        "ក្នុងឱកាសដ៏វិសេសវិសាលប្រពៃថ្លៃថ្លានេះ ខ្ញុំបាទសូមគោរពជូនពរបវរមហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យកែវទាំងបី ព្រមទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក ទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយថែរក្សា ប្រោះព្រំ សព្ទសាធុការពរជ័យ គ្រប់យ៉ាងជូនចំពោះ",
-      para2:
-        "ព្រមទាំងក្រុមគ្រួសារជាទីស្រឡាញ់ សូមប្រកបដោយសុខភាពល្អបរិបូរ បញ្ញាញាណភ្លឺថ្លា ជួបតែសេចក្តីសុខចម្រើនគ្រប់ប្រការ និងសូមប្រកបតែពុទ្ធពរបវរមហាប្រសើរទាំងបួនប្រការ គឺ អាយុ វណ្ណៈ សុខៈ ពលៈ ជានិច្ចនិរន្តរ៍ កុំបីឃ្លៀងឃ្លាតឡើយ។",
-      footerTitle: "គោរពជូនពរពី",
-      sender: "សិស្សថ្នាក់ «គ»",
-      photo: "portrait.jpg"
+    // 1. Themes / Realistic Backgrounds & Exact Frame Coordinates
+    const themes = {
+      green: {
+        bg: "template-bg.jpg",
+        box: { left: "32.65%", top: "5.65%", width: "35.53%", height: "33.75%" },
+        padTop: "446px"
+      },
+      red: {
+        bg: "template-red.jpg",
+        box: { left: "34.80%", top: "14.15%", width: "30.40%", height: "31.65%" },
+        padTop: "492px"
+      },
+      blue: {
+        bg: "template-blue.jpg",
+        box: { left: "36.55%", top: "13.85%", width: "27.05%", height: "27.55%" },
+        padTop: "458px"
+      },
+      gold: {
+        bg: "template-gold.jpg",
+        box: { left: "34.80%", top: "13.75%", width: "30.40%", height: "31.90%" },
+        padTop: "494px"
+      }
     };
 
-    const bindings = [
-      ["inTopTitle", "outTopTitle"],
-      ["inOccasion", "outOccasion"],
-      ["inPara1", "outPara1"],
-      ["inPara2", "outPara2"],
-      ["inFooterTitle", "outFooterTitle"],
-      ["inSender", "outSender"]
-    ];
+    const templateBgImg = document.getElementById("templateBgImg");
+    const portraitBox = document.getElementById("portraitBox");
+    const posterContent = document.getElementById("posterContent");
 
-    bindings.forEach(([inId, outId]) => {
-      const inp = document.getElementById(inId);
-      const out = document.getElementById(outId);
-      inp.addEventListener("input", () => {
-        out.textContent = inp.value;
-      });
-      out.addEventListener("input", () => {
-        inp.value = out.textContent;
+    document.querySelectorAll(".theme-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".theme-card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        const t = themes[card.dataset.theme];
+        templateBgImg.src = t.bg;
+        portraitBox.style.left = t.box.left;
+        portraitBox.style.top = t.box.top;
+        portraitBox.style.width = t.box.width;
+        portraitBox.style.height = t.box.height;
+        posterContent.style.paddingTop = t.padTop;
       });
     });
 
+    // 2. Text Presets for Leaders, Companies, Teachers, Team
+    const presets = {
+      original: {
+        topTitle: "គោរពជូនពរ",
+        name: "វរសេនីយ៍ឯក សាយ សារិនម៉ីហ្ស៊ី",
+        occasion: "ក្នុងឱកាសនៃពិធីចូលឆ្នាំថ្មី ឆ្នាំសកល ២០២៧",
+        para1:
+          "ក្នុងឱកាសដ៏វិសេសវិសាលប្រពៃថ្លៃថ្លានេះ ខ្ញុំបាទសូមគោរពជូនពរបវរមហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យកែវទាំងបី ព្រមទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក ទាំងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយថែរក្សា ប្រោះព្រំ សព្ទសាធុការពរជ័យ គ្រប់យ៉ាងជូនចំពោះ",
+        para2:
+          "ព្រមទាំងក្រុមគ្រួសារជាទីស្រឡាញ់ សូមប្រកបដោយសុខភាពល្អបរិបូរ បញ្ញាញាណភ្លឺថ្លា ជួបតែសេចក្តីសុខចម្រើនគ្រប់ប្រការ និងសូមប្រកបតែពុទ្ធពរបវរមហាប្រសើរទាំងបួនប្រការ គឺ អាយុ វណ្ណៈ សុខៈ ពលៈ ជានិច្ចនិរន្តរ៍ កុំបីឃ្លៀងឃ្លាតឡើយ។",
+        footerTitle: "គោរពជូនពរពី",
+        sender: "សិស្សថ្នាក់ «គ»"
+      },
+      leader: {
+        topTitle: "សូមគោរពជូនពរ",
+        name: "ឯកឧត្តម អគ្គនាយក [ឈ្មោះថ្នាក់ដឹកនាំ]",
+        occasion: "ក្នុងឱកាសពិធីបុណ្យចូលឆ្នាំថ្មី ឆ្នាំសកល ២០២៧",
+        para1:
+          "ក្នុងឱកាសដ៏មហានក្ខត្តឫក្សឧត្តុង្គឧត្តមថ្លៃថ្លានេះ យើងខ្ញុំទាំងអស់គ្នាសូមគោរពជូនពរជ័យ សិរីមង្គល វិបុលសុខ មហាប្រសើរ និងសូមបួងសួងដល់គុណបុណ្យព្រះរតនត្រ័យ និងវត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមតាមជួយបីបាច់ថែរក្សា ប្រោះព្រំសព្ទសាធុការពរជ័យជូនចំពោះ",
+        para2:
+          "ព្រមទាំងក្រុមគ្រួសារជាទីគោរពស្រឡាញ់ សូមមានសុខភាពល្អបរិបូរ កម្លាំងមាំមួន បញ្ញាញាណឈ្លាសវៃ ជោគជ័យគ្រប់ភារកិច្ចដឹកនាំ និងប្រកបដោយពុទ្ធពរទាំងបួនប្រការ គឺ អាយុ វណ្ណៈ សុខៈ ពលៈ កុំបីឃ្លៀងឃ្លាតឡើយ។",
+        footerTitle: "គោរពជូនពរពី",
+        sender: "ថ្នាក់ដឹកនាំ និងមន្ត្រីរាជការក្រោមឱវាទ"
+      },
+      corporate: {
+        topTitle: "គោរពជូនពរ",
+        name: "លោកអគ្គនាយក និងក្រុមហ៊ុន [ឈ្មោះក្រុមហ៊ុន]",
+        occasion: "ក្នុងឱកាសទទួលឆ្នាំថ្មី ២០២៧",
+        para1:
+          "ក្នុងឱកាសដ៏រីករាយនៃពិធីចូលឆ្នាំថ្មីនេះ យើងខ្ញុំសូមសម្តែងនូវការគោរពជូនពរដ៏ស្មោះស្ម័គ្រ និងសូមជូនពរឱ្យអាជីវកម្មរីកចម្រើនលូតលាស់ជាលំដាប់ ទទួលបានជោគជ័យថ្មីៗបន្ថែមទៀតជូនចំពោះ",
+        para2:
+          "ព្រមទាំងថ្នាក់ដឹកនាំ បុគ្គលិក និងដៃគូសហការទាំងអស់ សូមប្រកបដោយសុខភាពល្អ សំណាងល្អ សាមគ្គីភាពរឹងមាំ វិបុលភាពជានិរន្តរ៍ និងជោគជ័យគ្រប់គម្រោងការងារ។",
+        footerTitle: "ដោយក្តីគោរពរាប់អានពី",
+        sender: "គណៈគ្រប់គ្រង និងបុគ្គលិកក្រុមហ៊ុន"
+      },
+      teacher: {
+        topTitle: "គោរពជូនពរ",
+        name: "លោកគ្រូ / អ្នកគ្រូ [ឈ្មោះ]",
+        occasion: "ក្នុងឱកាសពិធីចូលឆ្នាំថ្មី ឆ្នាំសកល ២០២៧",
+        para1:
+          "ក្នុងឱកាសដ៏ប្រពៃថ្លៃថ្លានេះ សិស្សានុសិស្សទាំងអស់សូមគោរពដឹងគុណយ៉ាងជ្រាលជ្រៅ និងសូមបួងសួងដល់វត្ថុស័ក្តិសិទ្ធិក្នុងលោក សូមជួយថែរក្សា និងប្រទានពរជ័យបវរមហាប្រសើរជូនចំពោះ",
+        para2:
+          "ព្រមទាំងក្រុមគ្រួសារ សូមប្រកបដោយសុខភាពល្អបរិបូរ អាយុយឺនយូរ ប្រាជ្ញាភ្លឺថ្លា និងបន្តជាពន្លឺបំភ្លឺផ្លូវដល់សិស្សានុសិស្សជំនាន់ក្រោយៗជានិច្ចនិរន្តរ៍។",
+        footerTitle: "គោរពជូនពរពី",
+        sender: "សិស្សានុសិស្សទាំងអស់"
+      },
+      team: {
+        topTitle: "សួស្តីឆ្នាំថ្មី",
+        name: "ក្រុមការងារ និងមិត្តភក្តិជាទីស្រឡាញ់",
+        occasion: "ក្នុងឱកាសចូលឆ្នាំថ្មី ឆ្នាំសកល ២០២៧",
+        para1:
+          "ក្នុងឱកាសចូលឆ្នាំថ្មីនេះ ខ្ញុំសូមជូនពរដល់បងប្អូន មិត្តភក្តិ និងសហការីទាំងអស់ឱ្យជួបប្រទះតែសំណាងល្អ សុភមង្គលក្នុងក្រុមគ្រួសារ និងសម្រេចបានរាល់បំណងប្រាថ្នាជូនចំពោះ",
+        para2:
+          "សូមឱ្យឆ្នាំថ្មីនេះនាំមកនូវថាមពលថ្មី គំនិតច្នៃប្រឌិតថ្មី សុខភាពល្អ មិត្តភាពរឹងមាំ និងជោគជ័យគ្រប់ភារកិច្ចជារៀងរហូត។",
+        footerTitle: "ជូនពរដោយក្តីស្រឡាញ់ពី",
+        sender: "[ឈ្មោះរបស់អ្នក]"
+      }
+    };
+
+    const inTopTitle = document.getElementById("inTopTitle");
+    const outTopTitle = document.getElementById("outTopTitle");
     const inName = document.getElementById("inName");
     const outName = document.getElementById("outName");
     const outInlineName = document.getElementById("outInlineName");
+    const inOccasion = document.getElementById("inOccasion");
+    const outOccasion = document.getElementById("outOccasion");
+    const inPara1 = document.getElementById("inPara1");
+    const outPara1 = document.getElementById("outPara1");
+    const inPara2 = document.getElementById("inPara2");
+    const outPara2 = document.getElementById("outPara2");
+    const inFooterTitle = document.getElementById("inFooterTitle");
+    const outFooterTitle = document.getElementById("outFooterTitle");
+    const inSender = document.getElementById("inSender");
+    const outSender = document.getElementById("outSender");
+
+    function applyTextData(d) {
+      inTopTitle.value = outTopTitle.textContent = d.topTitle;
+      inName.value = outName.textContent = outInlineName.textContent = d.name;
+      inOccasion.value = outOccasion.textContent = d.occasion;
+      inPara1.value = outPara1.textContent = d.para1;
+      inPara2.value = outPara2.textContent = d.para2;
+      inFooterTitle.value = outFooterTitle.textContent = d.footerTitle;
+      inSender.value = outSender.textContent = d.sender;
+    }
+
+    document.getElementById("presetSelect").addEventListener("change", (e) => {
+      const p = presets[e.target.value];
+      if (p) applyTextData(p);
+    });
+
+    [
+      [inTopTitle, outTopTitle],
+      [inOccasion, outOccasion],
+      [inPara1, outPara1],
+      [inPara2, outPara2],
+      [inFooterTitle, outFooterTitle],
+      [inSender, outSender]
+    ].forEach(([inp, out]) => {
+      inp.addEventListener("input", () => (out.textContent = inp.value));
+      out.addEventListener("input", () => (inp.value = out.textContent));
+    });
 
     inName.addEventListener("input", () => {
       outName.textContent = inName.value;
@@ -497,43 +834,156 @@
       outInlineName.textContent = outName.textContent;
     });
 
+    // 3. Verified 3D Stickers from Microsoft FluentUI Emoji CDN (CORS-safe)
+    const stickers = [
+      { name: "Crown", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Crown/3D/crown_3d.png" },
+      { name: "Trophy", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Trophy/3D/trophy_3d.png" },
+      { name: "Gold Medal", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/1st%20place%20medal/3D/1st_place_medal_3d.png" },
+      { name: "Honor Medal", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Military%20medal/3D/military_medal_3d.png" },
+      { name: "Star", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Glowing%20star/3D/glowing_star_3d.png" },
+      { name: "Sparkles", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Sparkles/3D/sparkles_3d.png" },
+      { name: "Fireworks", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Fireworks/3D/fireworks_3d.png" },
+      { name: "Party", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Party%20popper/3D/party_popper_3d.png" },
+      { name: "Bouquet", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Bouquet/3D/bouquet_3d.png" },
+      { name: "Rose", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Rose/3D/rose_3d.png" },
+      { name: "Lotus", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Lotus/3D/lotus_3d.png" },
+      { name: "Ribbon", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Ribbon/3D/ribbon_3d.png" },
+      { name: "Gift", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Wrapped%20gift/3D/wrapped_gift_3d.png" },
+      { name: "Handshake", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Handshake/3D/handshake_3d.png" },
+      { name: "Cheers", url: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@latest/assets/Clinking%20glasses/3D/clinking_glasses_3d.png" }
+    ];
+
+    const palette = document.getElementById("stickerPalette");
+    const stickersLayer = document.getElementById("stickersLayer");
+    const inspector = document.getElementById("stickerInspector");
+    const sizeSlider = document.getElementById("stickerSize");
+    const rotateSlider = document.getElementById("stickerRotate");
+    let selectedSticker = null;
+
+    function selectSticker(el) {
+      if (selectedSticker) selectedSticker.classList.remove("selected");
+      selectedSticker = el;
+      if (el) {
+        el.classList.add("selected");
+        sizeSlider.value = parseInt(el.style.width, 10) || 72;
+        rotateSlider.value = parseInt(el.dataset.rot || "0", 10);
+        inspector.classList.add("visible");
+      } else {
+        inspector.classList.remove("visible");
+      }
+    }
+
+    function addSticker(url, x = 340, y = 340, size = 76, rot = 0) {
+      const wrap = document.createElement("div");
+      wrap.className = "placed-sticker";
+      wrap.style.left = x + "px";
+      wrap.style.top = y + "px";
+      wrap.style.width = size + "px";
+      wrap.style.height = size + "px";
+      wrap.dataset.rot = String(rot);
+      wrap.style.transform = `rotate(${rot}deg)`;
+
+      const img = document.createElement("img");
+      img.crossOrigin = "anonymous";
+      img.src = url;
+      wrap.appendChild(img);
+
+      let dragging = false;
+      let startX = 0, startY = 0, origX = 0, origY = 0;
+
+      wrap.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        selectSticker(wrap);
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origX = parseFloat(wrap.style.left);
+        origY = parseFloat(wrap.style.top);
+        wrap.setPointerCapture(e.pointerId);
+      });
+
+      wrap.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        wrap.style.left = origX + (e.clientX - startX) + "px";
+        wrap.style.top = origY + (e.clientY - startY) + "px";
+      });
+
+      wrap.addEventListener("pointerup", (e) => {
+        dragging = false;
+        wrap.releasePointerCapture(e.pointerId);
+      });
+
+      stickersLayer.appendChild(wrap);
+      selectSticker(wrap);
+    }
+
+    stickers.forEach((s) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sticker-btn";
+      btn.title = s.name;
+      const img = document.createElement("img");
+      img.src = s.url;
+      img.alt = s.name;
+      btn.appendChild(img);
+      btn.addEventListener("click", () => addSticker(s.url, 345, 360, 76, 0));
+      palette.appendChild(btn);
+    });
+
+    sizeSlider.addEventListener("input", () => {
+      if (!selectedSticker) return;
+      selectedSticker.style.width = sizeSlider.value + "px";
+      selectedSticker.style.height = sizeSlider.value + "px";
+    });
+
+    rotateSlider.addEventListener("input", () => {
+      if (!selectedSticker) return;
+      selectedSticker.dataset.rot = rotateSlider.value;
+      selectedSticker.style.transform = `rotate(${rotateSlider.value}deg)`;
+    });
+
+    document.getElementById("deleteStickerBtn").addEventListener("click", () => {
+      if (!selectedSticker) return;
+      selectedSticker.remove();
+      selectSticker(null);
+    });
+
+    document.getElementById("clearStickersBtn").addEventListener("click", () => {
+      stickersLayer.innerHTML = "";
+      selectSticker(null);
+    });
+
+    document.getElementById("autoDecorBtn").addEventListener("click", () => {
+      stickersLayer.innerHTML = "";
+      addSticker(stickers[5].url, 155, 65, 64, -12); // Sparkles top-left of frame
+      addSticker(stickers[5].url, 550, 65, 64, 15);  // Sparkles top-right of frame
+      addSticker(stickers[10].url, 60, 860, 78, -8); // Lotus bottom-left
+      addSticker(stickers[10].url, 628, 860, 78, 8); // Lotus bottom-right
+      addSticker(stickers[8].url, 155, 355, 72, -14);// Bouquet left
+      addSticker(stickers[8].url, 540, 355, 72, 14); // Bouquet right
+      selectSticker(null);
+    });
+
+    document.getElementById("poster").addEventListener("pointerdown", () => selectSticker(null));
+
+    // 4. Portrait Upload
     const photoInput = document.getElementById("photoInput");
     const portraitImg = document.getElementById("portraitImg");
     photoInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => {
-        portraitImg.src = ev.target.result;
-      };
+      reader.onload = (ev) => (portraitImg.src = ev.target.result);
       reader.readAsDataURL(file);
     });
-
     document.getElementById("resetPhotoBtn").addEventListener("click", () => {
-      portraitImg.src = defaults.photo;
+      portraitImg.src = "portrait.jpg";
       photoInput.value = "";
     });
 
-    document.getElementById("resetAllBtn").addEventListener("click", () => {
-      document.getElementById("inTopTitle").value = defaults.topTitle;
-      document.getElementById("outTopTitle").textContent = defaults.topTitle;
-      inName.value = defaults.name;
-      outName.textContent = defaults.name;
-      outInlineName.textContent = defaults.name;
-      document.getElementById("inOccasion").value = defaults.occasion;
-      document.getElementById("outOccasion").textContent = defaults.occasion;
-      document.getElementById("inPara1").value = defaults.para1;
-      document.getElementById("outPara1").textContent = defaults.para1;
-      document.getElementById("inPara2").value = defaults.para2;
-      document.getElementById("outPara2").textContent = defaults.para2;
-      document.getElementById("inFooterTitle").value = defaults.footerTitle;
-      document.getElementById("outFooterTitle").textContent = defaults.footerTitle;
-      document.getElementById("inSender").value = defaults.sender;
-      document.getElementById("outSender").textContent = defaults.sender;
-      portraitImg.src = defaults.photo;
-    });
-
+    // 5. Export High-Res PNG
     document.getElementById("downloadBtn").addEventListener("click", async () => {
+      selectSticker(null);
       if (typeof html2canvas === "undefined") {
         alert("មិនអាចភ្ជាប់ html2canvas បានទេ។ សូមប្រើ Ctrl+P ដើម្បីរក្សាទុកជា PDF។");
         return;
@@ -543,8 +993,7 @@
       btn.textContent = "⏳ កំពុងបង្កើតរូបភាព...";
       btn.disabled = true;
       try {
-        const poster = document.getElementById("poster");
-        const canvas = await html2canvas(poster, {
+        const canvas = await html2canvas(document.getElementById("poster"), {
           scale: 2,
           useCORS: true,
           backgroundColor: null
