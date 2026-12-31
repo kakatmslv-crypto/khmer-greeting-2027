@@ -397,11 +397,12 @@
       margin-bottom: 2px;
     }
 
-    .divider-svg {
-      width: 245px;
-      height: 24px;
+    .divider-img {
+      width: 218px;
+      height: auto;
       margin: 2px 0 4px;
       filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+      pointer-events: none;
     }
 
     .title-occasion {
@@ -638,22 +639,7 @@
         <div class="gold-text title-top" id="outTopTitle" contenteditable="true">គោរពជូនពរ</div>
         <div class="gold-text title-name" id="outName" contenteditable="true">វរសេនីយ៍ឯក សាយ សារិនម៉ីហ្ស៊ី</div>
 
-        <svg class="divider-svg" viewBox="0 0 260 28" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="divGold" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#a87410" />
-              <stop offset="50%" stop-color="#fff0a0" />
-              <stop offset="100%" stop-color="#a87410" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M12,14 C48,14 78,6 104,12 C116,15 123,7 130,4 C137,7 144,15 156,12 C182,6 212,14 248,14 C218,16 190,22 162,16 C148,13 138,21 130,24 C122,21 112,13 98,16 C70,22 42,16 12,14 Z"
-            fill="url(#divGold)"
-            stroke="#593a02"
-            stroke-width="1"
-          />
-          <circle cx="130" cy="14" r="4" fill="#fff7c2" stroke="#6b4505" stroke-width="1" />
-        </svg>
+        <img class="divider-img" src="divider.png" alt="Khmer Gold Divider" />
 
         <div class="gold-text title-occasion" id="outOccasion" contenteditable="true">
           ក្នុងឱកាសនៃពិធីចូលឆ្នាំថ្មី ឆ្នាំសកល ២០២៧
