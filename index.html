@@ -420,16 +420,28 @@
       z-index: 1;
     }
 
+    .frame-backdrop {
+      position: absolute;
+      left: 32.29%;
+      top: 6.68%;
+      width: 36.11%;
+      height: 31.94%;
+      background: #1b280b;
+      z-index: 2;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
     .portrait-box {
       position: absolute;
-      left: 32.65%;
-      top: 5.65%;
-      width: 35.53%;
-      height: 33.75%;
+      left: 32.29%;
+      top: 6.68%;
+      width: 36.11%;
+      height: 31.94%;
       overflow: hidden;
       z-index: 2;
       box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.45);
-      background: #e6dfd1;
+      background: #1b280b;
       transition: all 0.2s ease;
     }
 
@@ -803,7 +815,8 @@
     <div class="poster" id="poster">
       <img class="template-bg" id="templateBgImg" src="template-bg.jpg" alt="Template Background" />
 
-      <div class="portrait-box" id="portraitBox">
+      <div class="frame-backdrop" id="frameBackdrop"></div>
+      <div class="portrait-box frame-default" id="portraitBox">
         <img id="portraitImg" src="portrait.jpg" alt="Portrait" />
       </div>
 
@@ -839,32 +852,37 @@
   </main>
 
   <script>
-    // 1. Themes / Realistic Backgrounds & Exact Frame Coordinates
+    // 1. Themes / Realistic Backgrounds & Exact Pixel-Measured Frame Coordinates (with 2px bleed)
     const themes = {
       green: {
         bg: "template-bg.jpg",
-        box: { left: "32.65%", top: "5.65%", width: "35.53%", height: "33.75%" },
+        box: { left: "32.29%", top: "6.68%", width: "36.11%", height: "31.94%" },
+        backdrop: "#1e3307",
         basePadTop: 438
       },
       red: {
         bg: "template-red.jpg",
-        box: { left: "34.80%", top: "14.15%", width: "30.40%", height: "31.65%" },
+        box: { left: "34.84%", top: "14.15%", width: "30.32%", height: "30.30%" },
+        backdrop: "#4a0a10",
         basePadTop: 472
       },
       blue: {
         bg: "template-blue.jpg",
-        box: { left: "36.55%", top: "13.85%", width: "27.05%", height: "27.55%" },
+        box: { left: "36.00%", top: "13.45%", width: "28.01%", height: "27.95%" },
+        backdrop: "#0d1b36",
         basePadTop: 448
       },
       gold: {
         bg: "template-gold.jpg",
-        box: { left: "34.80%", top: "13.75%", width: "30.40%", height: "31.90%" },
+        box: { left: "34.61%", top: "13.54%", width: "30.79%", height: "30.90%" },
+        backdrop: "#593b0b",
         basePadTop: 474
       }
     };
 
     let currentTheme = themes.green;
     const templateBgImg = document.getElementById("templateBgImg");
+    const frameBackdrop = document.getElementById("frameBackdrop");
     const portraitBox = document.getElementById("portraitBox");
     const posterContent = document.getElementById("posterContent");
     const textOffsetSlider = document.getElementById("textOffsetSlider");
@@ -882,10 +900,14 @@
         card.classList.add("active");
         currentTheme = themes[card.dataset.theme];
         templateBgImg.src = currentTheme.bg;
-        portraitBox.style.left = currentTheme.box.left;
-        portraitBox.style.top = currentTheme.box.top;
-        portraitBox.style.width = currentTheme.box.width;
-        portraitBox.style.height = currentTheme.box.height;
+        [portraitBox, frameBackdrop].forEach((el) => {
+          el.style.left = currentTheme.box.left;
+          el.style.top = currentTheme.box.top;
+          el.style.width = currentTheme.box.width;
+          el.style.height = currentTheme.box.height;
+        });
+        frameBackdrop.style.background = currentTheme.backdrop;
+        portraitBox.style.background = currentTheme.backdrop;
         updatePosterPadding();
       });
     });
