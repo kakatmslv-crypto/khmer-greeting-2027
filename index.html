@@ -376,6 +376,14 @@
       object-fit: cover;
       object-position: center top;
       display: block;
+      transform-origin: center center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .portrait-box img:active {
+      cursor: grabbing;
     }
 
     .poster-content {
@@ -646,6 +654,25 @@
       <label class="file-label btn-secondary" for="photoInput">📷 ប្តូររូបភាព</label>
       <input type="file" id="photoInput" accept="image/*" />
       <button type="button" class="btn-secondary" id="resetPhotoBtn">↺ រូបដើម</button>
+    </div>
+
+    <div class="slider-box">
+      <div class="slider-row">
+        <span class="lbl">ទំហំរូបភាព (តូច/ធំ)</span>
+        <input type="range" id="photoZoomSlider" min="50" max="220" value="100" />
+        <span class="val" id="photoZoomVal">100%</span>
+      </div>
+      <div class="slider-row">
+        <span class="lbl">រំកិលឡើង/ចុះ</span>
+        <input type="range" id="photoYSlider" min="-150" max="150" value="0" />
+        <span class="val" id="photoYVal">0px</span>
+      </div>
+      <div class="slider-row">
+        <span class="lbl">រំកិលឆ្វេង/ស្តាំ</span>
+        <input type="range" id="photoXSlider" min="-150" max="150" value="0" />
+        <span class="val" id="photoXVal">0px</span>
+      </div>
+      <button type="button" class="btn-secondary" id="resetPhotoPosBtn">↺ កំណត់ទីតាំង/ទំហំរូបភាពឡើងវិញ</button>
     </div>
 
     <div class="field">
@@ -1075,19 +1102,73 @@
 
     document.getElementById("poster").addEventListener("pointerdown", () => selectSticker(null));
 
-    // 5. Portrait Upload
+    // 5. Portrait Upload, Zoom & Position Controls (Sliders + Direct Drag)
     const photoInput = document.getElementById("photoInput");
     const portraitImg = document.getElementById("portraitImg");
+    const photoZoomSlider = document.getElementById("photoZoomSlider");
+    const photoZoomVal = document.getElementById("photoZoomVal");
+    const photoYSlider = document.getElementById("photoYSlider");
+    const photoYVal = document.getElementById("photoYVal");
+    const photoXSlider = document.getElementById("photoXSlider");
+    const photoXVal = document.getElementById("photoXVal");
+
+    function updatePhotoTransform() {
+      const z = parseInt(photoZoomSlider.value, 10) / 100;
+      const x = parseInt(photoXSlider.value, 10);
+      const y = parseInt(photoYSlider.value, 10);
+      photoZoomVal.textContent = photoZoomSlider.value + "%";
+      photoXVal.textContent = x + "px";
+      photoYVal.textContent = y + "px";
+      portraitImg.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
+    }
+
+    function resetPhotoTransform() {
+      photoZoomSlider.value = 100;
+      photoXSlider.value = 0;
+      photoYSlider.value = 0;
+      updatePhotoTransform();
+    }
+
+    photoZoomSlider.addEventListener("input", updatePhotoTransform);
+    photoXSlider.addEventListener("input", updatePhotoTransform);
+    photoYSlider.addEventListener("input", updatePhotoTransform);
+    document.getElementById("resetPhotoPosBtn").addEventListener("click", resetPhotoTransform);
+
+    let pDragging = false, pStartX = 0, pStartY = 0, pOrigX = 0, pOrigY = 0;
+    portraitImg.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      pDragging = true;
+      pStartX = e.clientX;
+      pStartY = e.clientY;
+      pOrigX = parseInt(photoXSlider.value, 10);
+      pOrigY = parseInt(photoYSlider.value, 10);
+      portraitImg.setPointerCapture(e.pointerId);
+    });
+    portraitImg.addEventListener("pointermove", (e) => {
+      if (!pDragging) return;
+      photoXSlider.value = Math.max(-150, Math.min(150, Math.round(pOrigX + (e.clientX - pStartX))));
+      photoYSlider.value = Math.max(-150, Math.min(150, Math.round(pOrigY + (e.clientY - pStartY))));
+      updatePhotoTransform();
+    });
+    portraitImg.addEventListener("pointerup", (e) => {
+      pDragging = false;
+      portraitImg.releasePointerCapture(e.pointerId);
+    });
+
     photoInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (ev) => (portraitImg.src = ev.target.result);
+      reader.onload = (ev) => {
+        portraitImg.src = ev.target.result;
+        resetPhotoTransform();
+      };
       reader.readAsDataURL(file);
     });
     document.getElementById("resetPhotoBtn").addEventListener("click", () => {
       portraitImg.src = "portrait.jpg";
       photoInput.value = "";
+      resetPhotoTransform();
     });
 
     // 6. Export High-Res PNG
